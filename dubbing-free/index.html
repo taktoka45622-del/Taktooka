@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101214">
+  <meta name="description" content="ترجمة ودبلجة محلية تجريبية للفيديوهات التركية إلى العربية العراقية.">
+  <title>دبلجلي — ترجمة ودبلجة عراقية</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="دبلجلي">
+      <span class="brand-mark">د</span><span>دبلجلي</span>
+    </a>
+    <div class="top-actions">
+      <span class="local-badge"><i></i> المعالجة على جهازك</span>
+      <a class="help-link" href="#how">شلون يشتغل؟</a>
+    </div>
+  </header>
+
+  <main id="top" class="layout">
+    <section class="intro">
+      <div class="eyebrow"><span></span> مختبر دبلجة مجاني</div>
+      <h1>خلي المسلسل<br><em>يحچي عراقي</em></h1>
+      <p class="lead">حمّل الحلقة، طلّع الكلام التركي، راجِع الترجمة، وشاهد الفيديو بصوت عربي من جهازك.</p>
+      <div class="privacy-line"><span class="shield">✓</span> الفيديو يبقى بجهازك ولا يترفع إلى خادم</div>
+    </section>
+
+    <section class="work-card" aria-labelledby="upload-title">
+      <div class="step-head">
+        <div><span class="step-number">١</span><div><h2 id="upload-title">اختار فيديو الحلقة</h2><p>MP4 أو MOV أو WebM</p></div></div>
+        <span class="step-state" id="fileState">بانتظار ملف</span>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="videoFile">
+        <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*">
+        <span class="upload-icon">↑</span>
+        <strong>اضغط حتى تختار الفيديو</strong>
+        <span class="muted">أو اسحبه وخليه هنا</span>
+        <span class="file-note">الفيديو ما يغادر جهازك</span>
+      </label>
+
+      <div class="file-row hidden" id="fileRow">
+        <div class="file-symbol">▶</div>
+        <div class="file-info"><strong id="fileName">video.mp4</strong><span id="fileMeta"></span></div>
+        <button class="icon-button" id="removeFile" type="button" aria-label="إزالة الفيديو">×</button>
+      </div>
+
+      <div class="settings-grid">
+        <label class="field">
+          <span>اللغة الأصلية</span>
+          <select id="sourceLang"><option value="turkish">تركي</option></select>
+        </label>
+        <label class="field">
+          <span>صوت الدبلجة</span>
+          <select id="voiceGender"><option value="female">امرأة</option><option value="male">رجل</option></select>
+        </label>
+        <label class="field">
+          <span>الصوت المتاح بالجهاز</span>
+          <select id="voiceName"><option value="">اختار صوتاً عربياً</option></select>
+        </label>
+      </div>
+
+      <button id="startBtn" class="primary-button" type="button" disabled>
+        <span>ابدأ التفريغ والترجمة</span><span aria-hidden="true">←</span>
+      </button>
+      <p class="cost-note">يحتاج تنزيل نماذج مجانية أول مرة. التنفيذ يعتمد على سرعة جهازك.</p>
+    </section>
+
+    <section class="progress-card hidden" id="progressCard" aria-live="polite">
+      <div class="progress-title"><span class="spinner" id="spinner"></span><div><strong id="progressHeading">نجهّز الفيديو</strong><p id="progressText">لا تغلق الصفحة أثناء المعالجة.</p></div><span id="progressPercent">0%</span></div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <div class="progress-foot"><span id="progressDetail">المعالجة محلية</span><button id="cancelBtn" type="button" class="text-button">إلغاء</button></div>
+    </section>
+
+    <section class="results hidden" id="results" aria-labelledby="resultsTitle">
+      <div class="results-heading">
+        <div><span class="eyebrow">الخطوة ٢</span><h2 id="resultsTitle">راجع الحوار العراقي</h2><p>عدّل أي جملة أو اسم قبل المشاهدة.</p></div>
+        <button id="downloadSrt" class="secondary-button" type="button">تنزيل الترجمة SRT</button>
+      </div>
+      <div class="editor-list" id="editorList"></div>
+      <div class="watch-panel">
+        <div class="watch-copy"><strong>الخطوة ٣ — المشاهدة بالدبلجة</strong><span>الصوت الاصطناعي يستخدم أصوات العربية المتاحة في جهازك.</span></div>
+        <div class="watch-actions"><button id="watchBtn" class="primary-button compact" type="button">شاهد بالدبلجة</button><button id="stopVoiceBtn" class="secondary-button" type="button">إيقاف الصوت</button></div>
+      </div>
+      <video id="player" class="video-player hidden" controls playsinline></video>
+    </section>
+
+    <section class="notice" id="limits">
+      <span class="notice-icon">i</span>
+      <div><strong>ملاحظة عن النسخة المجانية</strong><p>النموذج يفرّغ الكلام ويترجمه إلى العربية، وبعدها نطبّق مفردات عراقية أساسية قابلة للتعديل. ما يميّز الممثلين أو يطابق أصواتهم تلقائياً؛ تقدر تختار صوت رجل أو امرأة وتراجع النص. جودة اللهجة تعتمد على النموذج وجهازك.</p></div>
+    </section>
+
+    <section id="how" class="how">
+      <h2>الخصوصية وطريقة العمل</h2>
+      <div class="how-grid">
+        <article><span>١</span><h3>ينزل النموذج</h3><p>تنزيل أول مرة من مستودع نماذج مفتوح المصدر، وبعدها قد يبقى محفوظاً بذاكرة المتصفح.</p></article>
+        <article><span>٢</span><h3>يعالج محلياً</h3><p>يُستخرج الصوت ويُحلّل على جهازك. لا نرفع ملف الحلقة إلى Supabase أو GitHub.</p></article>
+        <article><span>٣</span><h3>أنت تراجع</h3><p>النص قابل للتعديل والتنزيل. التشغيل بالدبلجة يعتمد على أصوات المتصفح المتاحة.</p></article>
+      </div>
+    </section>
+    <footer>دبلجلي <span>•</span> نسخة مجانية تجريبية</footer>
+  </main>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
