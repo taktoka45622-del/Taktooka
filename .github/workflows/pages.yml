@@ -57,6 +57,10 @@ jobs:
         run: |
           mkdir -p dist/dubbing-free
           cp -R dubbing-free/. dist/dubbing-free/
+      - name: Add Taktooka download landing page to Pages
+        run: |
+          mkdir -p dist/download
+          cp -R download/. dist/download/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
