@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تكتوكة | كل مشاويرك وطلباتك بمكان واحد</title>
+<meta name="description" content="حمّل تكتوكة واطلب تكسي التكتك أو توصيل الطعام بسهولة.">
+<meta name="theme-color" content="#d91f2b">
+<meta property="og:type" content="website"><meta property="og:title" content="تكتوكة | كلشي أقرب إلك"><meta property="og:description" content="تكسي تكتك وطعام بلمسة زر. حمّل التطبيق الآن.">
+<meta property="og:image" content="https://x-spece.github.io/x-space-dashboard/app/icons/logo.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--red:#df1f2b;--dark:#171719;--gold:#ffbf24;--cream:#fffaf4}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font-family:Cairo,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(100% - 32px,1040px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}.brand img{width:58px;height:58px;object-fit:contain;border-radius:14px}
+.pill{background:#fff;border:1px solid #eee0d7;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:800}
+.hero{padding:12px 0 32px}
+.slider{position:relative;overflow:hidden;border-radius:30px;min-height:390px;background:var(--dark);color:white;box-shadow:0 18px 45px #40101520}
+.slide{display:none;min-height:390px;padding:clamp(26px,6vw,58px);align-items:center;justify-content:space-between;gap:20px}
+.slide.active{display:flex;animation:fade .55s ease}
+.slide.taxi{background:radial-gradient(circle at 78% 35%,#ffb629 0,transparent 27%),linear-gradient(120deg,#171719 0%,#3b171b 58%,#a71824 100%)}
+.slide.food{background:radial-gradient(circle at 78% 35%,#ffc34b 0,transparent 28%),linear-gradient(120deg,#171719 0%,#422515 58%,#b52c1c 100%)}
+.copy{max-width:560px;position:relative;z-index:1}.tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff40;border-radius:999px;padding:6px 13px;font-size:13px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.45;margin:16px 0 8px;font-weight:900}h1 em{font-style:normal;color:var(--gold)}
+.copy p{color:#f5e9e5;line-height:2;margin:0 0 22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#20180a;border-radius:14px;padding:12px 22px;font-weight:900}
+.art{font-size:clamp(100px,18vw,190px);filter:drop-shadow(0 18px 16px #0006);min-width:180px;text-align:center;line-height:1.2}
+.dots{position:absolute;bottom:17px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dot{border:0;width:9px;height:9px;border-radius:20px;background:#ffffff70;padding:0;cursor:pointer}.dot.active{width:27px;background:var(--gold)}
+.download{padding:22px 0 44px;text-align:center}.download h2{font-size:28px;margin:0 0 6px}.download p{color:#706766;margin:0 0 20px}
+.stores{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.store{display:flex;align-items:center;gap:10px;background:var(--dark);color:white;border-radius:15px;padding:12px 19px;min-width:205px;text-align:right}.store b{display:block;font-size:16px}.store small{display:block;color:#ddd;font-size:11px}.store span{font-size:25px}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 0 42px}.feature{background:#fff;border:1px solid #f0e5dc;border-radius:20px;padding:19px}.feature b{font-size:18px}.feature p{color:#716969;line-height:1.8;margin:5px 0 0}
+footer{text-align:center;border-top:1px solid #eee2da;padding:22px;color:#817775;font-size:13px}
+@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:650px){.slide{min-height:430px;display:none;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:0;padding:25px 23px 48px}.slide.active{display:flex}.art{font-size:105px;min-width:0;align-self:center;margin:-3px 0 8px}.slider{min-height:430px}.features{grid-template-columns:1fr}.brand{font-size:19px}.brand img{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.slide.active{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="#"><img src="https://x-spece.github.io/x-space-dashboard/app/icons/logo.png" alt="شعار تكتوكة"><span>تكتوكة <small dir="ltr" style="display:block;font-size:11px;color:#8b7773;font-weight:700">TAKTOOKA</small></span></a><span class="pill">كلشي أقرب إلك ❤️</span></header>
+<main>
+<section class="hero" aria-label="إعلانات تكتوكة">
+<div class="slider" id="slider">
+<article class="slide taxi active"><div class="copy"><span class="tag">🚕 تكسي التكتك</span><h1>مشوارك صار <em>أسهل</em></h1><p>من بابك لوجهتك، اطلب تكتك وتابع كابتنك مباشرة على الخريطة.</p><a class="cta" href="#download">حمّل تكتوكة الآن</a></div><div class="art" aria-hidden="true">🛺</div></article>
+<article class="slide food"><div class="copy"><span class="tag">🍔 توصيل الطعام</span><h1>أكلك المفضل <em>لحد بابك</em></h1><p>اختار وجبتك واطلبها بسهولة، وخلي تكتوكة تهتم بالباقي.</p><a class="cta" href="#download">اطلب عبر تكتوكة</a></div><div class="art" aria-hidden="true">🍔🍟🥤</div></article>
+<div class="dots"><button class="dot active" aria-label="إعلان التكسي" data-slide="0"></button><button class="dot" aria-label="إعلان الطعام" data-slide="1"></button></div>
+</div>
+</section>
+<section class="download" id="download"><h2>نزّل تكتوكة وخليها توصلك ❤️</h2><p>اختار جهازك وابدأ مشوارك.</p>
+<div class="stores">
+<a class="store" href="https://play.google.com/store/apps/details?id=com.taktooka.taktooka" target="_blank" rel="noopener"><span>▶</span><span><small>حمّل من</small><b>Google Play</b></span></a>
+<a class="store" href="https://apps.apple.com/iq/app/taktooka/id6828101541" target="_blank" rel="noopener"><span>●</span><span><small>حمّل من</small><b>App Store</b></span></a>
+</div></section>
+<section class="features"><article class="feature"><b>🚕 تكسي تكتك</b><p>حدد وجهتك وشوف الأجرة قبل تأكيد الرحلة.</p></article><article class="feature"><b>🍔 طلبات الطعام</b><p>اطلب وجبتك المفضلة بسهولة من مكان واحد.</p></article></section>
+</main>
+<footer>تكتوكة · مشوارك وطلباتك بمكان واحد</footer>
+</div>
+<script>
+(()=>{const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dot')];let current=0,timer;function show(i){current=i;slides.forEach((s,n)=>s.classList.toggle('active',n===i));dots.forEach((d,n)=>d.classList.toggle('active',n===i));}function start(){clearInterval(timer);timer=setInterval(()=>show((current+1)%slides.length),5000)}dots.forEach(d=>d.addEventListener('click',()=>{show(Number(d.dataset.slide));start()}));start();})();
+</script>
+</body></html>
